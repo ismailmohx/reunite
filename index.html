@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta name="description" content="A calmer way to reconnect lost things with the people looking for them.">
+  <title>Reunite â€” bring lost things home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Reunite home"><span class="brand-mark">r</span><span>reunite<span class="brand-period">.</span></span></a>
+    <nav aria-label="Main navigation"><a class="nav-active" href="#browse">Browse reports</a><a href="#how-it-works">How it works</a></nav>
+    <button class="button button-dark top-action" data-open-report>ï¼‹ <span>Post a report</span></button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> A little closer to finding it</div>
+        <h1>Lost something?<br><span>Letâ€™s bring it home.</span></h1>
+        <p class="hero-text">A lost key, a found backpack, a runaway cat. Reunite helps people nearby connect the dots.</p>
+        <div class="hero-actions"><button class="button button-dark" data-open-report>ï¼‹ Post a report</button><a class="text-link" href="#browse">Explore reports <span>â†“</span></a></div>
+        <div class="trust-note"><span class="lock-icon">âŒ‘</span> Your exact location and phone number stay private.</div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a lost and found notice board">
+        <div class="sun-orbit orbit-one"></div><div class="sun-orbit orbit-two"></div>
+        <div class="art-spark spark-a">âœ³</div><div class="art-spark spark-b">âœ¦</div><div class="art-spark spark-c">Â·</div>
+        <div class="board-shadow"></div><div class="notice-card note-back"><span class="pin"></span><span class="note-line wide"></span><span class="note-line"></span><span class="note-line short"></span><span class="note-stamp">FOUND</span></div>
+        <div class="notice-card note-front"><span class="pin pin-coral"></span><div class="note-illustration">ðŸˆ</div><div class="note-label">HAVE YOU SEEN?</div><div class="note-title">Mochi</div><div class="note-line wide"></div><div class="note-line short"></div><div class="note-date">last seen nearby Â· yesterday</div></div>
+        <div class="art-caption"><span class="caption-dot"></span> Every little clue helps.</div>
+      </div>
+    </section>
+
+    <section class="browse-section" id="browse">
+      <div class="section-heading"><div><div class="eyebrow">THE COMMUNITY BOARD</div><h2>Find what youâ€™re looking for.</h2><p>Browse recent reports or narrow things down to your area.</p></div><div class="report-count"><strong id="report-count">â€”</strong><span>reports nearby</span></div></div>
+      <div class="filters">
+        <label class="search-box"><span>âŒ•</span><input id="search" type="search" placeholder="Try â€œblue backpackâ€ or â€œMochiâ€" aria-label="Search reports"></label>
+        <label class="select-wrap"><span>Category</span><select id="category"><option value="all">All categories</option><option value="pets">Pets</option><option value="electronics">Electronics</option><option value="bags">Bags &amp; clothing</option><option value="keys">Keys &amp; cards</option><option value="other">Other</option></select></label>
+        <label class="select-wrap area-select"><span>Area</span><select id="area"><option value="all">Everywhere</option></select></label>
+        <div class="view-toggle" role="group" aria-label="Report type"><button class="toggle active" data-kind="all">All</button><button class="toggle" data-kind="lost">Lost</button><button class="toggle" data-kind="found">Found</button></div>
+      </div>
+      <div class="demo-banner"><span class="demo-icon">âœ³</span><span><strong>Preview board</strong> â€” the example reports below are made up. Your posts are saved on this device only.</span><button id="dismiss-demo" aria-label="Dismiss preview notice">Ã—</button></div>
+      <div class="listing-grid" id="listing-grid" aria-live="polite"></div>
+      <div class="empty-state" id="empty-state" hidden><div class="empty-icon">âŒ•</div><h3>No reports match that search</h3><p>Try another category or area, or post a report of your own.</p><button class="button button-dark" data-open-report>ï¼‹ Post a report</button></div>
+      <div class="more-row"><span>Showing the latest community reports</span><button class="text-link" data-open-report>Canâ€™t find it? Post a report <span>â†—</span></button></div>
+    </section>
+
+    <section class="steps-section" id="how-it-works"><div class="steps-intro"><div class="eyebrow">SMALL CLUES. BIG DIFFERENCE.</div><h2>Finding it starts<br>with a few details.</h2><p>Reunite keeps the process simple, respectful, and safer for everyone.</p></div><div class="steps-list"><article class="step"><span class="step-number">01</span><div><h3>Share what happened</h3><p>Say whether itâ€™s lost or found. Add a description, rough area, and when it happened.</p></div><span class="step-icon">â†—</span></article><article class="step"><span class="step-number">02</span><div><h3>Spot a possible match</h3><p>Search by type and area. Reunite can surface reports that sound like yours.</p></div><span class="step-icon">âŒ•</span></article><article class="step"><span class="step-number">03</span><div><h3>Connect safely</h3><p>Keep contact details private. Confirm a detail only the real owner would know.</p></div><span class="step-icon">â™¡</span></article></div></section>
+  </main>
+
+  <footer><a class="brand" href="#top"><span class="brand-mark">r</span><span>reunite<span class="brand-period">.</span></span></a><span>Made for the things â€” and pets â€” we hope find their way home.</span><a href="#how-it-works">A safer way to reunite <span>â†—</span></a></footer>
+
+  <dialog id="report-dialog" aria-labelledby="dialog-title"><form id="report-form"><div class="dialog-top"><div><div class="eyebrow">ADD TO THE BOARD</div><h2 id="dialog-title">Post a report</h2></div><button class="dialog-close" type="button" aria-label="Close" data-close-dialog>Ã—</button></div><p class="dialog-intro">Share only what helps someone recognise it. Your report stays on this device in this preview.</p>
+      <div class="kind-choice"><label><input type="radio" name="kind" value="lost" checked><span>âŒ• &nbsp;I lost something</span></label><label><input type="radio" name="kind" value="found"><span>â™¡ &nbsp;I found something</span></label></div>
+      <label class="field-label">What is it called?<input name="title" required maxlength="55" placeholder="e.g. Silver water bottle"></label>
+      <label class="field-label">A few details<textarea name="description" required maxlength="180" rows="3" placeholder="Colour, brand, or something distinctive"></textarea></label>
+      <div class="field-row"><label class="field-label">Category<select name="category" required><option value="pets">Pets</option><option value="electronics">Electronics</option><option value="bags">Bags &amp; clothing</option><option value="keys">Keys &amp; cards</option><option value="other" selected>Other</option></select></label><label class="field-label">Area<input name="area" required maxlength="35" placeholder="e.g. Camden"></label></div>
+      <div class="field-row"><label class="field-label">When?<select name="when"><option value="Today">Today</option><option value="Yesterday">Yesterday</option><option value="This week">This week</option><option value="Earlier">Earlier</option></select></label><label class="field-label">Your name<input name="name" required maxlength="28" placeholder="First name or nickname"></label></div>
+      <div class="privacy-note"><span>âŒ‘</span><p>Donâ€™t include your phone number, home address, or exact hiding spot in the description.</p></div><p class="form-error" id="form-error" role="alert"></p><button class="button button-dark submit-button" type="submit">Add report <span>â†—</span></button>
+    </form></dialog>
+    <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
+

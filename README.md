@@ -24,4 +24,3 @@ To let real people see one another's reports, the next version needs a backend, 
 ## Stack
 
 Vanilla HTML, CSS, and JavaScript. Google Fonts are optional; system fallbacks keep the page readable without them.
-

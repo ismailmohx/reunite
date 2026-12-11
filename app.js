@@ -1,15 +1,15 @@
 const sampleReports = [
-  { id: "s1", kind: "lost", title: "Mochi â€” grey-and-white cat", description: "Small cat with a blue collar. Very shy, responds to Mochi.", category: "pets", area: "Camden", when: "Yesterday", name: "Amina", sample: true, icon: "ðŸˆ" },
-  { id: "s2", kind: "found", title: "Grey-and-white cat near the canal", description: "Friendly cat with a blue collar, seen close to the canal path.", category: "pets", area: "Camden", when: "Today", name: "Sam", sample: true, icon: "ðŸˆ" },
-  { id: "s3", kind: "lost", title: "Navy backpack", description: "Navy backpack with a small planet patch on the front pocket.", category: "bags", area: "Islington", when: "Today", name: "Leo", sample: true, icon: "ðŸŽ’" },
-  { id: "s4", kind: "found", title: "Blue water bottle", description: "Reusable bottle left beside the basketball court after school.", category: "other", area: "Islington", when: "Yesterday", name: "Maya", sample: true, icon: "ðŸ§´" },
-  { id: "s5", kind: "found", title: "Set of three keys", description: "Three keys on a green fabric keyring. Found by the station entrance.", category: "keys", area: "Camden", when: "This week", name: "Noah", sample: true, icon: "ðŸ”‘" },
-  { id: "s6", kind: "lost", title: "Black wireless earbuds", description: "Small black charging case, possibly left on the number 24 bus.", category: "electronics", area: "Kentish Town", when: "Yesterday", name: "Zara", sample: true, icon: "ðŸŽ§" },
-  { id: "s7", kind: "found", title: "Striped scarf", description: "Green and cream scarf found on a bench in the park.", category: "bags", area: "Kentish Town", when: "Earlier", name: "Eli", sample: true, icon: "ðŸ§£" },
-  { id: "s8", kind: "lost", title: "Silver water bottle", description: "Tall metal bottle with a small star sticker near the lid.", category: "other", area: "Highbury", when: "This week", name: "Ivy", sample: true, icon: "ðŸ§´" },
-  { id: "s9", kind: "found", title: "Black earbud case", description: "Black charging case found on a bus seat heading toward Camden.", category: "electronics", area: "Camden", when: "Today", name: "Rafi", sample: true, icon: "ðŸŽ§" }
+  { id: "s1", kind: "lost", title: "Mochi — grey-and-white cat", description: "Small cat with a blue collar. Very shy, responds to Mochi.", category: "pets", area: "Camden", when: "Yesterday", name: "Amina", sample: true, icon: "🐈" },
+  { id: "s2", kind: "found", title: "Grey-and-white cat near the canal", description: "Friendly cat with a blue collar, seen close to the canal path.", category: "pets", area: "Camden", when: "Today", name: "Sam", sample: true, icon: "🐈" },
+  { id: "s3", kind: "lost", title: "Navy backpack", description: "Navy backpack with a small planet patch on the front pocket.", category: "bags", area: "Islington", when: "Today", name: "Leo", sample: true, icon: "🎒" },
+  { id: "s4", kind: "found", title: "Blue water bottle", description: "Reusable bottle left beside the basketball court after school.", category: "other", area: "Islington", when: "Yesterday", name: "Maya", sample: true, icon: "🧴" },
+  { id: "s5", kind: "found", title: "Set of three keys", description: "Three keys on a green fabric keyring. Found by the station entrance.", category: "keys", area: "Camden", when: "This week", name: "Noah", sample: true, icon: "🔑" },
+  { id: "s6", kind: "lost", title: "Black wireless earbuds", description: "Small black charging case, possibly left on the number 24 bus.", category: "electronics", area: "Kentish Town", when: "Yesterday", name: "Zara", sample: true, icon: "🎧" },
+  { id: "s7", kind: "found", title: "Striped scarf", description: "Green and cream scarf found on a bench in the park.", category: "bags", area: "Kentish Town", when: "Earlier", name: "Eli", sample: true, icon: "🧣" },
+  { id: "s8", kind: "lost", title: "Silver water bottle", description: "Tall metal bottle with a small star sticker near the lid.", category: "other", area: "Highbury", when: "This week", name: "Ivy", sample: true, icon: "🧴" },
+  { id: "s9", kind: "found", title: "Black earbud case", description: "Black charging case found on a bus seat heading toward Camden.", category: "electronics", area: "Camden", when: "Today", name: "Rafi", sample: true, icon: "🎧" }
 ];
-const categoryInfo = { pets: ["ðŸ¾", "Pets"], electronics: ["ðŸŽ§", "Electronics"], bags: ["ðŸŽ’", "Bags & clothing"], keys: ["ðŸ”‘", "Keys & cards"], other: ["âœ³", "Other"] };
+const categoryInfo = { pets: ["🐾", "Pets"], electronics: ["🎧", "Electronics"], bags: ["🎒", "Bags & clothing"], keys: ["🔑", "Keys & cards"], other: ["✳", "Other"] };
 const $ = (selector) => document.querySelector(selector);
 const grid = $("#listing-grid");
 let userReports = readReports();
@@ -53,7 +53,7 @@ function render() {
     const [icon, categoryName] = categoryInfo[item.category] || categoryInfo.other;
     const possible = hasPossibleMatch(item);
     const saved = savedIds.has(item.id);
-    return `<article class="listing-card"><div class="card-top"><span class="category-icon" aria-label="${escapeHtml(categoryName)}">${item.icon || icon}</span><span class="status-pill status-${item.kind}">${item.kind === "lost" ? "LOST" : "FOUND"}${item.sample ? '<span class="sample-label">EXAMPLE</span>' : ""}</span></div><h3>${escapeHtml(item.title)}</h3><p class="description">${escapeHtml(item.description)}</p><div class="card-meta"><span>â—· &nbsp;${escapeHtml(item.when)}</span><span class="area-name">âŒ– &nbsp;${escapeHtml(item.area)}</span></div><div class="card-footer"><span class="posted-by">Posted by ${escapeHtml(item.name)}</span><button class="match-btn" data-save="${escapeHtml(item.id)}" aria-pressed="${saved}">${saved ? "âœ“ Saved" : possible ? "âœ³ Possible match" : "â™¡ Save report"}</button></div></article>`;
+    return `<article class="listing-card"><div class="card-top"><span class="category-icon" aria-label="${escapeHtml(categoryName)}">${item.icon || icon}</span><span class="status-pill status-${item.kind}">${item.kind === "lost" ? "LOST" : "FOUND"}${item.sample ? '<span class="sample-label">EXAMPLE</span>' : ""}</span></div><h3>${escapeHtml(item.title)}</h3><p class="description">${escapeHtml(item.description)}</p><div class="card-meta"><span>◷ &nbsp;${escapeHtml(item.when)}</span><span class="area-name">⌖ &nbsp;${escapeHtml(item.area)}</span></div><div class="card-footer"><span class="posted-by">Posted by ${escapeHtml(item.name)}</span><button class="match-btn" data-save="${escapeHtml(item.id)}" aria-pressed="${saved}">${saved ? "✓ Saved" : possible ? "✳ Possible match" : "♡ Save report"}</button></div></article>`;
   }).join("");
   $("#empty-state").hidden = filtered.length > 0;
   grid.hidden = filtered.length === 0;
@@ -92,13 +92,12 @@ $("#report-form").addEventListener("submit", (event) => {
   const name = String(form.get("name") || "").trim();
   if (!title || !description || !area || !name) { $("#form-error").textContent = "Please fill in each field before posting."; return; }
   const category = String(form.get("category"));
-  const report = { id: `local-${Date.now()}`, kind: String(form.get("kind")), title, description, category, area, when: String(form.get("when")), name, sample: false, icon: categoryInfo[category]?.[0] || "âœ³" };
+  const report = { id: `local-${Date.now()}`, kind: String(form.get("kind")), title, description, category, area, when: String(form.get("when")), name, sample: false, icon: categoryInfo[category]?.[0] || "✳" };
   userReports.unshift(report);
   localStorage.setItem("reunite-reports", JSON.stringify(userReports));
   event.currentTarget.reset(); $("#report-dialog").close();
   $("#search").value = ""; $("#category").value = "all"; $("#area").value = "all"; activeKind = "all";
   document.querySelectorAll("[data-kind]").forEach((toggle) => toggle.classList.toggle("active", toggle.dataset.kind === "all"));
-  render(); showToast(hasPossibleMatch(report) ? "Report added â€” there may be a match in the same area." : "Report added to this deviceâ€™s board.");
+  render(); showToast(hasPossibleMatch(report) ? "Report added — there may be a match in the same area." : "Report added to this device’s board.");
 });
 render();
-
